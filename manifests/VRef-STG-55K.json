@@ -1,0 +1,28 @@
+{
+  "name": "VRef-STG-55K",
+  "schema_version": 1,
+  "train_annotation": "train.jsonl",
+  "train_rows": 54844,
+  "train_positive_rows": 45703,
+  "train_negative_rows": 9141,
+  "train_sha256": "d580eef6bd91aba1d31c6e9a3a3795baa38aee30bd51412f007b3a0453f1edb0",
+  "video_durations": "video_durations.csv",
+  "video_durations_sha256": "4ce57316c69e1d4d5e40b45d61a88a156891edb43475cd680e23de0b8020e1e9",
+  "unique_videos": 29880,
+  "unique_reference_images": 45703,
+  "media_ledger": "media_sha256.jsonl",
+  "media_ledger_sha256": "9ab99bef74471cae40a8a077cf608e16aadd1f52d24ef472e2e8b1eeef285ab6",
+  "selected": {
+    "qwen3": "selected/qwen3.jsonl",
+    "qwen35": "selected/qwen35.jsonl"
+  },
+  "selected_sha256": {
+    "qwen3": "82dd8b31f1d62a8c91f9934550ebd74473e7df2a176430e0b71fcdf6728df1eb",
+    "qwen35": "e65c205060563c6e8d21355210dacc09762357d84eace4d935a34af57c2b614e"
+  },
+  "selected_id_order_sha256": {
+    "qwen3": "fe357ed5958461e66dd73848537f7b4984eb1b77e7b94f71c36c33b58fb570ce",
+    "qwen35": "3a21469acd9db1ec00ba19cdd3336419b3ba157dd4ce0acb23536b41b6b07104"
+  },
+  "media_layout": "videos/ and references/ are relative to this directory"
+}

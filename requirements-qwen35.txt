@@ -1,0 +1,12 @@
+# Versions observed in the local Qwen3.5 SFT/RLVR/inference environment.
+torch==2.9.0
+transformers==5.12.1
+deepspeed==0.16.5
+trl==0.29.1
+peft==0.19.1
+accelerate==1.14.0
+qwen-vl-utils==0.0.14
+decord==0.6.0
+datasets==4.8.4
+ms-swift==4.5.2
+safetensors==0.8.0

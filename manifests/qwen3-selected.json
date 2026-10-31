@@ -1,0 +1,8 @@
+{
+  "name": "qwen3 RLVR selection",
+  "rows": 12000,
+  "unique_ids": 12000,
+  "id_order_sha256": "fe357ed5958461e66dd73848537f7b4984eb1b77e7b94f71c36c33b58fb570ce",
+  "unique_media": 19130,
+  "sha256": "82dd8b31f1d62a8c91f9934550ebd74473e7df2a176430e0b71fcdf6728df1eb"
+}

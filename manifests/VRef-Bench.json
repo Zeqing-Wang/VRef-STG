@@ -1,0 +1,15 @@
+{
+  "name": "VRef Bench",
+  "schema_version": 1,
+  "complete": true,
+  "validated": true,
+  "outputs": {
+    "positive": "annotations/positive.jsonl",
+    "negative": "annotations/negative.jsonl"
+  },
+  "output_sha256": {
+    "positive": "79edfce9dd0320baf537b0c12a09c0f38ad60aa4822a6a6412ab1b6d4167fd77",
+    "negative": "33142260320597097b4fa989aea3404ffa21a42db234f13f24d92060dcec94e9"
+  },
+  "rows_per_split": 325
+}
