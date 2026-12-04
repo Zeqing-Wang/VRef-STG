@@ -1,10 +1,10 @@
 {
   "qwen3_8b": {
     "sha256_composite": "10f60e89db984e8b8c5869abc9032bbf135b22e80580e64fafc63e494a233a5d",
-    "weights_uri": null
+    "weights_uri": "https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3-VL-8B"
   },
   "qwen35_9b": {
     "sha256_composite": "b2278b75b59670374252df31d181734c9f0514fd84511cec5aa73be69b2cd572",
-    "weights_uri": null
+    "weights_uri": "https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3.5-9B"
   }
 }

@@ -4,15 +4,32 @@ Code and manifests for reference-image spatiotemporal grounding. The repository
 supports single-case inference, VRef Bench evaluation, and Qwen3/Qwen3.5 SFT and
 RLVR training. Model weights and media are distributed separately.
 
+## Models and datasets
+
+All checkpoints and datasets are available on ModelScope:
+
+| Resource | Description | Download |
+| --- | --- | --- |
+| VRef-STG Qwen3-VL-8B | Fine-tuned checkpoint, step 122 | [ModelScope](https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3-VL-8B) |
+| VRef-STG Qwen3.5-9B | Fine-tuned checkpoint, step 145 | [ModelScope](https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3.5-9B) |
+| VRef-STG-55K | 54,844 training examples and two 12K RLVR selections | [ModelScope](https://www.modelscope.cn/datasets/naptmn/VRef-STG-55K) |
+| VRef-STG-Bench | 325 positive and 325 negative evaluation examples | [ModelScope](https://www.modelscope.cn/datasets/naptmn/VRef-STG-Bench) |
+
+Each ModelScope repository includes download instructions. The dataset cards
+also document the annotation format and media layout.
+
 ## Data layout
 
-Place the three directories next to one another:
+Arrange the code, datasets, and downloaded model weights as follows:
 
 ```text
 workspace/
 ├── VRef-STG/
 ├── VRef-STG-55K/
-└── VRef-Bench/
+├── VRef-Bench/
+└── weights/
+    ├── qwen3/
+    └── qwen35/
 ```
 
 `VRef-STG-55K` contains 54,844 training samples, including 9,141 negative
@@ -21,23 +38,35 @@ media. `VRef-Bench` contains 325 positive and 325 negative samples. The two
 splits use the names `positive` and `negative` throughout the CLI, manifests,
 annotations, prediction files, and reports.
 
-Verify the annotations, media paths, sizes, selections, and SHA256 manifests
-before running a model:
+Use Python 3.10 or newer to download the resources:
 
 ```bash
-python -m vref_stg.verify_data
+python -m pip install 'modelscope-hub>=0.7.2,<0.8'
 ```
 
-Add `--full-media` to compute SHA256 for every media file. The manifest files
-in `manifests/` mirror those distributed with the data directories.
+Run the following from this repository's root to create the layout above.
+Download the model family you want to use:
+
+```python
+from modelscope_hub import HubApi
+
+api = HubApi(endpoint="https://modelscope.cn")
+api.download_repo("naptmn/VRef-STG-55K", "dataset", local_dir="../VRef-STG-55K")
+api.download_repo("naptmn/VRef-STG-Bench", "dataset", local_dir="../VRef-Bench")
+
+# Qwen3-VL-8B
+api.download_repo("naptmn/VRef-STG-Qwen3-VL-8B", "model", local_dir="../weights/qwen3")
+
+# Qwen3.5-9B
+api.download_repo("naptmn/VRef-STG-Qwen3.5-9B", "model", local_dir="../weights/qwen35")
+```
 
 ## Environment and weights
 
 Create separate environments from `requirements-qwen3.txt` and
-`requirements-qwen35.txt`. Model weights are not included; use a compatible
-checkpoint and check its composite SHA256 against `checkpoints.json` when
-reproducing the reported models. The weight hosting location is left for the
-distributor to fill in.
+`requirements-qwen35.txt`. Use the Qwen3-VL-8B checkpoint with the Qwen3 environment
+and the Qwen3.5-9B checkpoint with the Qwen3.5 environment. The commands below
+use the downloaded models under `../weights/`.
 
 ## Inference
 
