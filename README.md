@@ -10,8 +10,8 @@ All checkpoints and datasets are available on ModelScope:
 
 | Resource | Description | Download |
 | --- | --- | --- |
-| VRef-STG Qwen3-VL-8B | Fine-tuned checkpoint, step 122 | [ModelScope](https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3-VL-8B) |
-| VRef-STG Qwen3.5-9B | Fine-tuned checkpoint, step 145 | [ModelScope](https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3.5-9B) |
+| VRef-STG Qwen3-VL-8B | Fine-tuned checkpoint | [ModelScope](https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3-VL-8B) |
+| VRef-STG Qwen3.5-9B | Fine-tuned checkpoint | [ModelScope](https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3.5-9B) |
 | VRef-STG-55K | 54,844 training examples and two 12K RLVR selections | [ModelScope](https://www.modelscope.cn/datasets/naptmn/VRef-STG-55K) |
 | VRef-STG-Bench | 325 positive and 325 negative evaluation examples | [ModelScope](https://www.modelscope.cn/datasets/naptmn/VRef-STG-Bench) |
 
@@ -103,7 +103,7 @@ MODEL_PATH=../weights/qwen3-sft bash scripts/train.sh qwen3 rlvr
 MODEL_PATH=../weights/qwen35-sft bash scripts/train.sh qwen35 rlvr
 ```
 
-For an eight-sample, one-step connectivity check on two GPUs:
+For an eight-sample connectivity check on two GPUs:
 
 ```bash
 MODEL_PATH=../weights/qwen3-base CUDA_VISIBLE_DEVICES=0,1 \
