@@ -445,17 +445,33 @@ a.button.is-disabled-soft {
   background: #e7eaf0;
   border-radius: 999px;
   overflow: visible;
+  cursor: pointer;
 }
 
-.tl-track::before {
+.tl-playhead {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: #111827;
+  border-radius: 1px;
+  z-index: 2;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.tl-playhead::before {
   content: "";
   position: absolute;
-  left: 0;
+  left: 50%;
   top: -3px;
-  bottom: -3px;
-  width: 2px;
-  background: #6b7280;
-  border-radius: 1px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: #111827;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
 }
 
 .tl-bar {

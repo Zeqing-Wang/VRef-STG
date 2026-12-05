@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20261206c">
+  <link rel="stylesheet" href="static/css/index.css?v=20261206e">
   <style>
     /* Critical layout inlined so Table 2 and reference images still render if a cached stylesheet is stale. */
     .case-media {
@@ -106,6 +106,34 @@
     @media screen and (max-width: 768px) {
       .case-media { grid-template-columns: 1fr; }
       .ref-image { width: 12rem; max-width: 12rem; margin: 0 auto; }
+    }
+
+    /* Playhead: keep visible even if a cached stylesheet still has the old stuck ::before tick. */
+    .tl-track::before { content: none !important; display: none !important; }
+    .tl-track { cursor: pointer; }
+    .tl-playhead {
+      position: absolute;
+      top: -5px;
+      bottom: -5px;
+      width: 2px;
+      margin-left: -1px;
+      background: #111827;
+      border-radius: 1px;
+      z-index: 2;
+      pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.85);
+    }
+    .tl-playhead::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -3px;
+      width: 8px;
+      height: 8px;
+      margin-left: -4px;
+      background: #111827;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
     }
   </style>
 </head>
@@ -245,7 +273,7 @@
           <h2 class="title is-3">Qualitative Cases</h2>
           <p class="section-note" style="max-width: 46rem; margin: 0 auto 1.5rem;">
             <!-- TODO: drop the official 1080p demo at static/videos/demo.mp4 and add a Demo section when available -->
-            Four supplementary demo cases from the project video. Each clip uses a pixel-disjoint reference image plus a textual event query. The timeline under each clip shows when the target occurs in the source video (green: ground truth; orange: image-conditioned prediction). Green boxes in the videos are ground truth; predictions are overlaid on the frames.
+            Four supplementary demo cases from the project video. Each clip uses a pixel-disjoint reference image plus a textual event query. The timeline under each clip is in source-video time (green: ground truth; orange: image-conditioned prediction); the moving needle follows the clip’s burned-in source timestamp, which is not linear in clip time because demos pause at 1× around the event. Green boxes in the videos are ground truth; predictions are overlaid on the frames.
           </p>
 
           <div class="case-grid has-text-left">
@@ -268,7 +296,7 @@
                   </video>
                 </div>
               </div>
-              <div class="event-timeline" aria-label="When the target appears in the source video for Case 1">
+              <div class="event-timeline" data-case="case1" aria-label="When the target appears in the source video for Case 1">
                 <div class="tl-row">
                   <div class="tl-label is-gt">Ground truth</div>
                   <div class="tl-track"><span class="tl-bar is-gt" style="left: 33.87%; width: 6.75%;"></span></div>
@@ -301,7 +329,7 @@
                   </video>
                 </div>
               </div>
-              <div class="event-timeline" aria-label="When the target appears in the source video for Case 2">
+              <div class="event-timeline" data-case="case2" aria-label="When the target appears in the source video for Case 2">
                 <div class="tl-row">
                   <div class="tl-label is-gt">Ground truth</div>
                   <div class="tl-track"><span class="tl-bar is-gt" style="left: 76.01%; width: 1.1%;"></span></div>
@@ -334,7 +362,7 @@
                   </video>
                 </div>
               </div>
-              <div class="event-timeline" aria-label="When the target appears in the source video for Case 3, compared with a text-only caption">
+              <div class="event-timeline" data-case="case3" aria-label="When the target appears in the source video for Case 3, compared with a text-only caption">
                 <div class="tl-row">
                   <div class="tl-label is-gt">Ground truth</div>
                   <div class="tl-track"><span class="tl-bar is-gt" style="left: 97.38%; width: 2.11%;"></span></div>
@@ -372,7 +400,7 @@
                   </video>
                 </div>
               </div>
-              <div class="event-timeline" aria-label="Source video duration for the negative query; the referenced person never appears">
+              <div class="event-timeline" data-case="case5" aria-label="Source video duration for the negative query; the referenced person never appears">
                 <div class="tl-row">
                   <div class="tl-label is-src">Source time</div>
                   <div class="tl-track"></div>
@@ -636,6 +664,6 @@
     </div>
   </footer>
 
-  <script src="static/js/index.js"></script>
+  <script src="static/js/index.js?v=20261206e"></script>
 </body>
 </html>
