@@ -16,3 +16,9 @@ evaluations/
 *.jpeg
 *.jsonl.part-*
 
+
+# Keep GitHub Pages project-page assets
+!docs/**/*.mp4
+!docs/**/*.png
+!docs/**/*.jpg
+!docs/**/*.jpeg

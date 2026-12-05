@@ -1,0 +1,278 @@
+body {
+  font-family: "Noto Sans", sans-serif;
+  color: #363636;
+}
+
+.footer .icon-link {
+  font-size: 25px;
+  color: #000;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.publication-links {
+  margin-top: 0.85rem;
+}
+
+.publication-links img {
+  height: 26px;
+}
+
+.publication-links .button {
+  margin: 0.25rem;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+body > section.hero:first-of-type .hero-body {
+  padding-bottom: 1.5rem;
+}
+
+.teaser {
+  font-family: "Google Sans", sans-serif;
+}
+
+.publication-title,
+.publication-authors,
+.publication-affiliations,
+.publication-footnotes,
+.publication-venue {
+  font-family: "Google Sans", sans-serif;
+}
+
+.publication-title {
+  font-size: 2.35rem;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.publication-authors a:hover {
+  text-decoration: underline;
+}
+
+.publication-affiliations,
+.publication-footnotes,
+.publication-venue {
+  color: #4a4a4a;
+}
+
+.publication-venue {
+  margin-top: 0.65rem;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.header-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.header-logos img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+}
+
+.header-logos .logo-vc {
+  height: 56px;
+}
+
+.teaser-figure {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.figure-frame {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  padding: 0.75rem;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+}
+
+.figure-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.results-highlight {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.9rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.stat-card {
+  background: #f7f9fc;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+  text-align: center;
+}
+
+.stat-card .stat-value {
+  font-family: "Google Sans", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.stat-card .stat-label {
+  margin-top: 0.35rem;
+  color: #5b6472;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.case-grid {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.case-card {
+  background: #fff;
+  border: 1px solid #e6e9ef;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  padding: 1.1rem;
+}
+
+.case-card.is-negative {
+  border-color: #f0c9c9;
+}
+
+.case-card.is-failure {
+  border-color: #f5d7a1;
+}
+
+.case-meta {
+  margin-bottom: 0.85rem;
+}
+
+.case-meta .tag {
+  margin-right: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.case-title {
+  font-family: "Google Sans", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.case-query {
+  color: #445063;
+  font-style: italic;
+  margin-bottom: 0.55rem;
+}
+
+.case-note {
+  color: #5b6472;
+  line-height: 1.55;
+  font-size: 0.95rem;
+}
+
+.video-shell {
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.video-shell video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0f172a;
+}
+
+.button.is-disabled-soft,
+a.button.is-disabled-soft {
+  pointer-events: none;
+  opacity: 0.72;
+  background: #f3f4f6;
+  border-color: #d1d5db;
+  color: #6b7280;
+  box-shadow: none;
+}
+
+.citation-block pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: #f7f9fc;
+  border: 1px solid #e6e9ef;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  font-size: 0.92rem;
+}
+
+.method-list li {
+  margin-bottom: 0.55rem;
+}
+
+.section-note {
+  color: #5b6472;
+  line-height: 1.6;
+}
+
+.footer-credit {
+  color: #6b7280;
+  font-size: 0.92rem;
+}
+
+.lab-footer-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.lab-footer-logos img {
+  height: 36px;
+  width: auto;
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title {
+    font-size: 1.7rem;
+  }
+
+  .header-logos img {
+    height: 40px;
+  }
+
+  .header-logos .logo-vc {
+    height: 46px;
+  }
+}
+
+.figure-caption {
+  color: #4a4a4a;
+  line-height: 1.55;
+  font-size: 0.98rem;
+}

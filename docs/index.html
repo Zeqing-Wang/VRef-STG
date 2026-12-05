@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VRef-STG: Precise Spatio-Temporal Grounding with Visual Reference</title>
+  <meta name="description" content="VRef-STG introduces visual reference-based spatio-temporal grounding: a reference image identifies the entity and a textual query specifies the event.">
+  <meta property="og:title" content="VRef-STG: Precise Spatio-Temporal Grounding with Visual Reference">
+  <meta property="og:description" content="Visual Reference-based Spatio-Temporal Grounding with VRef-STG-55K, VRef-STG-Bench, and VRef-STG-9B.">
+  <meta property="og:image" content="static/images/figure1-teaser.jpg">
+  <link rel="icon" href="static/images/logo-vc.png">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+  <!-- TODO: set ARXIV_URL when available -->
+  <!-- Placeholder: const ARXIV_URL = ""; -->
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <div class="header-logos">
+              <img src="static/images/logo-polyu.png" alt="The Hong Kong Polytechnic University">
+              <img class="logo-vc" src="static/images/logo-vc.png" alt="Visual Computing Lab">
+            </div>
+
+            <h1 class="title is-1 publication-title">
+              VRef-STG: Precise Spatio-Temporal Grounding<br>with Visual Reference
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://github.com/Zeqing-Wang" target="_blank" rel="noopener">Zeqing Wang</a><sup>1,2 *</sup>,
+              </span>
+              <span class="author-block">
+                Xinyu Wei<sup>1,2 *</sup>,
+              </span>
+              <span class="author-block">
+                Xuyang Liu<sup>1,2</sup>,
+              </span>
+              <span class="author-block">
+                Shihao Wang<sup>1</sup>,
+              </span>
+              <span class="author-block">
+                Kangrui Cen<sup>1,2</sup>,
+              </span>
+              <span class="author-block">
+                Bairui Li<sup>1,2</sup>,
+              </span>
+              <span class="author-block">
+                Lei Zhang<sup>1,2 †</sup>
+              </span>
+            </div>
+
+            <div class="is-size-5 publication-affiliations">
+              <span><sup>1</sup> The Hong Kong Polytechnic University</span><br>
+              <span><sup>2</sup> OPPO Research Institute</span>
+            </div>
+
+            <div class="is-size-6 publication-footnotes">
+              <span><sup>*</sup> These authors contributed equally.</span>
+              <span><sup>†</sup> Corresponding author.</span>
+            </div>
+
+            <div class="is-size-6 publication-venue">
+              POLYU VCLAB · Preprint 2026
+            </div>
+
+            <div class="publication-links">
+              <!-- TODO: set ARXIV_URL when available; replace the disabled Paper button with an active arXiv link -->
+              <span class="link-block">
+                <a class="button is-rounded is-dark is-disabled-soft" aria-disabled="true" title="arXiv link coming soon">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper (coming soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/Zeqing-Wang/VRef-STG" target="_blank" rel="noopener" class="button is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://www.modelscope.cn/datasets/naptmn/VRef-STG-55K" target="_blank" rel="noopener" class="button is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-database"></i></span>
+                  <span>Data</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3.5-9B" target="_blank" rel="noopener" class="button is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-cube"></i></span>
+                  <span>Model 9B</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://www.modelscope.cn/models/naptmn/VRef-STG-Qwen3-VL-8B" target="_blank" rel="noopener" class="button is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-cube"></i></span>
+                  <span>Model 8B</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://www.modelscope.cn/datasets/naptmn/VRef-STG-Bench" target="_blank" rel="noopener" class="button is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-chart-bar"></i></span>
+                  <span>Bench</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <div class="figure-frame">
+          <img class="teaser-figure" src="static/images/figure1-teaser.jpg" alt="Figure 1. Illustration of VRef-STG comparing text-only STG with visual-reference STG.">
+        </div>
+        <p class="has-text-centered figure-caption" style="margin-top: 1rem;">
+          <b>Figure 1.</b> Illustration of VRef-STG. (a) Conventional text-driven STG requires the target identity to be conveyed through language, which can be cumbersome or ambiguous for appearance-dependent entities. (b) VRef-STG bridges this gap by allowing a visual reference to identify the target entity and a textual query to specify the event of interest. Given these inputs and a video, VRef-STG jointly localizes the target in space and the event in time, requiring both identity correspondence and event consistency for a valid match.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Existing video grounding methods mostly rely on textual descriptions to specify target entities. However, human subjects usually separate identity from intent: using an image to refer to the entity while using language to specify the intent. Thus, we introduce Visual Reference-based Spatio-Temporal Grounding (VRef-STG), a task in which a reference image indicates the target entity and a textual query specifies the event of interest. Given a video and the image-text inputs, the model needs to determine whether the referenced entity participates in the queried event and predict its temporal interval and spatial locations at the interval endpoints. To enable learning and evaluation, we construct VRef-STG-55K, a training corpus featuring identity-preserving, pixel-disjoint reference images, and VRef-STG-Bench, a human-curated benchmark comprising 325 challenging positive cases with independently collected reference images, each paired with a negative case. We then develop VRef-STG-9B, a 9B vision-language baseline model through supervised cold-start training followed by reinforcement learning with verifiable rewards (RLVR), complemented by systematic empirical analyses of reference modalities, sources, and transfer for VRef-STG. On VRef-STG-Bench, VRef-STG-9B achieves the highest Joint Grounding Score (JGS), a newly proposed metric coupling temporal IoU with box IoU, yielding an 8.95% relative improvement over the strongest proprietary model. On OmniCompass, a recent benchmark including visual-reference-based STG, it surpasses all reported open-source models in TG mIoU (35.04) and SG mIoU (38.14) using up to 448 frames.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: #fafbfc;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Qualitative Cases</h2>
+          <p class="section-note" style="max-width: 46rem; margin: 0 auto 1.5rem;">
+            <!-- TODO: drop the official 1080p demo at static/videos/demo.mp4 and add a Demo section when available -->
+            Five supplementary demo cases from the project video. Each clip uses a pixel-disjoint reference image plus a textual event query. Green intervals/boxes denote ground truth where shown; model predictions are overlaid in the videos.
+          </p>
+
+          <div class="case-grid has-text-left">
+            <div class="case-card">
+              <div class="case-meta">
+                <span class="tag is-success is-light">Case 1 · Positive</span>
+                <span class="tag is-info is-light">Temporal IoU 95.00%</span>
+              </div>
+              <div class="case-title">Recognizing the man at a snowy campsite</div>
+              <div class="case-query">“When does this man cross the snow to the white shelter and stop beside the sled?”</div>
+              <p class="case-note">GT 100–119&nbsp;s, prediction 99.8–119.8&nbsp;s. The model finds the walk with strong temporal overlap; its end box includes extra background (52.53% IoU).</p>
+              <div class="video-shell">
+                <video controls playsinline preload="metadata" poster="static/videos/case1-poster.jpg">
+                  <source src="static/videos/case1.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+            <div class="case-card">
+              <div class="case-meta">
+                <span class="tag is-success is-light">Case 2 · Positive</span>
+                <span class="tag is-link is-light">Cross-domain identity</span>
+              </div>
+              <div class="case-title">Localizing the animated sandcastle’s takeoff</div>
+              <div class="case-query">“When does this object take off on two jets of flame with the yellow and pink characters?”</div>
+              <p class="case-note">GT 190–193&nbsp;s, prediction 189.7–192.7&nbsp;s. The model matches a realistic reference to the cartoon sandcastle. The predicted interval starts and ends 0.30&nbsp;s late.</p>
+              <div class="video-shell">
+                <video controls playsinline preload="metadata" poster="static/videos/case2-poster.jpg">
+                  <source src="static/videos/case2.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+            <div class="case-card">
+              <div class="case-meta">
+                <span class="tag is-success is-light">Case 3 · Image vs caption</span>
+                <span class="tag is-warning is-light">Identity disambiguation</span>
+              </div>
+              <div class="case-title">Two red jerseys, two different players</div>
+              <div class="case-query">“When does the player in the reference image appear?”</div>
+              <p class="case-note">With the image, the prediction 129–132&nbsp;s matches GT 129–132&nbsp;s. An appearance caption alone selects a different player (25–29&nbsp;s), underscoring the value of the visual reference.</p>
+              <div class="video-shell">
+                <video controls playsinline preload="metadata" poster="static/videos/case3-poster.jpg">
+                  <source src="static/videos/case3.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+            <div class="case-card is-failure">
+              <div class="case-meta">
+                <span class="tag is-warning is-light">Case 4 · Failure analysis</span>
+              </div>
+              <div class="case-title">A similar shape at the wrong moment</div>
+              <div class="case-query">“When is this white bird ornament placed on the left side of the relief panel?”</div>
+              <p class="case-note">GT 85.7–89.7&nbsp;s, prediction 76–82&nbsp;s. The prediction covers an earlier operation near the green mold; the intervals do not overlap.</p>
+              <div class="video-shell">
+                <video controls playsinline preload="metadata" poster="static/videos/case4-poster.jpg">
+                  <source src="static/videos/case4.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+
+            <div class="case-card is-negative">
+              <div class="case-meta">
+                <span class="tag is-danger is-light">Case 5 · Negative query</span>
+                <span class="tag is-dark is-light">Correct rejection</span>
+              </div>
+              <div class="case-title">A similar scene without the target</div>
+              <div class="case-query">“When does this person pick up a writing board and hand it to the person beside her?”</div>
+              <p class="case-note">Model response: “No matching query target is present in the video.” The tool-table setting is similar, but the person in the reference image never appears.</p>
+              <div class="video-shell">
+                <video controls playsinline preload="metadata" poster="static/videos/case5-poster.jpg">
+                  <source src="static/videos/case5.mp4" type="video/mp4">
+                </video>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Task &amp; Method</h2>
+      <div class="content has-text-justified">
+        <p>
+          VRef-STG takes an untrimmed video, an external reference image, and a textual event query.
+          The model must decide whether the referenced entity participates in the queried event and,
+          if so, predict the temporal interval together with bounding boxes at the interval endpoints.
+          Unlike same-recording crop protocols, our resources use <b>pixel-disjoint</b> references so that
+          grounding requires cross-source identity association rather than direct pixel matching.
+        </p>
+        <p><b>Contributions.</b></p>
+        <ol class="method-list">
+          <li>A new video task that jointly uses a visual reference and a textual event query for simultaneous temporal and spatial grounding.</li>
+          <li>VRef-STG-55K (54,844 examples with 9,141 negatives) and VRef-STG-Bench (325 positive + 325 negative cases with independently collected references).</li>
+          <li>VRef-STG-9B via supervised cold-start and reinforcement learning, plus analyses of the role of visual references.</li>
+        </ol>
+        <p>
+          We train with supervised fine-tuning on VRef-STG-55K, then RLVR. For positive samples the joint reward is
+          <code>0.7&nbsp;T + 0.3&nbsp;T·B</code>, where <code>T</code> is temporal IoU and <code>B</code> is mean endpoint-box IoU
+          (temporally gated). Backbones: Qwen3.5-9B (VRef-STG-9B) and Qwen3-VL-8B (VRef-STG-8B).
+        </p>
+      </div>
+
+      <div class="figure-frame" style="margin-top: 1.25rem;">
+        <img src="static/images/figure2-pipeline.jpg" alt="Figure 2. Overview of the VRef-STG training pipeline.">
+      </div>
+      <p class="has-text-centered" style="margin-top: 0.75rem; margin-bottom: 1.75rem;">
+        <b>Figure 2.</b> Overview of the VRef-STG training pipeline: supervised initialization, difficulty-aware selection, and reward-based refinement.
+      </p>
+
+      <div class="figure-frame">
+        <img src="static/images/figure3-reward.jpg" alt="Figure 3. Design of the temporally gated joint grounding reward.">
+      </div>
+      <p class="has-text-centered" style="margin-top: 0.75rem;">
+        <b>Figure 3.</b> Temporally gated joint grounding reward. Spatial credit is scaled by temporal overlap, so boxes at the wrong time receive no reward.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="background: #fafbfc;">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Experimental Results</h2>
+      <div class="content has-text-justified">
+        <p>
+          JGS is the mean per-example product of temporal IoU and mean endpoint-box IoU.
+          VRef Score = 0.7 × mean tIoU + 0.3 × JGS. On VRef-STG-Bench, VRef-STG-9B reaches the highest JGS of
+          <b>30.57</b> (8.95% relative improvement over Gemini-3.8-Flash at 28.06). VRef-STG-8B is second in JGS at
+          <b>29.37</b>. VRef-STG-9B also achieves a VRef Score of <b>47.58</b> and correctly rejects
+          <b>99.69%</b> of negative cases; VRef-STG-8B Neg Acc is <b>100.00</b>.
+        </p>
+        <p>
+          On OmniCompass-VL, with up to 448 frames, VRef-STG-9B reaches <b>35.04</b> TG mIoU and
+          <b>38.14</b> SG mIoU, surpassing all reported open-source models. With 128 frames it reaches
+          <b>30.82%</b> TG mIoU.
+        </p>
+      </div>
+
+      <div class="results-highlight">
+        <div class="stat-card">
+          <div class="stat-value">30.57</div>
+          <div class="stat-label">JGS · VRef-STG-9B<br>(best on Bench)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">47.58</div>
+          <div class="stat-label">VRef Score · 9B</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">99.69%</div>
+          <div class="stat-label">Neg Acc · 9B<br>(8B: 100.00)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">35.04 / 38.14</div>
+          <div class="stat-label">OmniCompass TG / SG mIoU<br>@ ≤448 frames</div>
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="static/images/table2-bench.jpg" alt="Table 2. Comparison on VRef-STG-Bench.">
+      </div>
+      <p class="has-text-centered" style="margin-top: 0.75rem; margin-bottom: 1.75rem;">
+        <b>Table 2.</b> Comparison with proprietary and open-source VLMs on VRef-STG-Bench and its negative subset.
+      </p>
+
+      <div class="figure-frame">
+        <img src="static/images/figure4-omnicompass.jpg" alt="Figure 4. Results on OmniCompass-VL.">
+      </div>
+      <p class="has-text-centered" style="margin-top: 0.75rem;">
+        <b>Figure 4.</b> Results on OmniCompass-VL. Red curves show VRef-STG-9B under increasing frame caps.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3 has-text-centered">BibTeX</h2>
+      <div class="has-text-centered" style="margin-bottom: 0.75rem;">
+        <button id="copy-bibtex" class="button is-small is-dark is-rounded" type="button">Copy</button>
+      </div>
+      <div class="citation-block">
+        <!-- TODO: add eprint / archivePrefix / url once ARXIV_URL is available -->
+<pre id="bibtex">@article{wang2026vrefstg,
+  title={VRef-STG: Precise Spatio-Temporal Grounding with Visual Reference},
+  author={Wang, Zeqing and Wei, Xinyu and Liu, Xuyang and Wang, Shihao and Cen, Kangrui and Li, Bairui and Zhang, Lei},
+  year={2026},
+  note={Preprint}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8 has-text-centered">
+          <div class="lab-footer-logos">
+            <img src="static/images/logo-polyu.png" alt="PolyU">
+            <img src="static/images/logo-vc.png" alt="VC Lab">
+          </div>
+          <p>
+            <b>Visual Computing Lab</b>, The Hong Kong Polytechnic University
+          </p>
+          <p class="footer-credit">
+            This page was built with the
+            <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="static/js/index.js"></script>
+</body>
+</html>
