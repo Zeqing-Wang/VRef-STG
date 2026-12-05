@@ -287,19 +287,26 @@ a.button.is-disabled-soft {
 
 .ref-image {
   margin: 0;
+  width: 10.5rem;
+  max-width: 10.5rem;
   background: #f7f9fc;
   border: 1px solid #e6e9ef;
   border-radius: 10px;
   padding: 0.45rem;
   text-align: center;
+  justify-self: start;
 }
 
 .ref-image img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
+  max-height: 18rem;
   border-radius: 6px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center top;
+  background: #fff;
 }
 
 .ref-image figcaption {
@@ -387,7 +394,8 @@ a.button.is-disabled-soft {
   }
 
   .ref-image {
-    max-width: 13.5rem;
+    width: 12rem;
+    max-width: 12rem;
     margin: 0 auto;
   }
 }
