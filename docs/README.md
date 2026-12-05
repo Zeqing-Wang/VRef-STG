@@ -78,5 +78,5 @@ python3 -m http.server 8000 --directory .
 ## Notes
 
 - Case videos are re-encoded H.264 for browser playback.
-- Paper figures are cropped from the preprint PDF; Table 2 is shown as an image to avoid retyping numbers.
+- Paper figures are cropped from the preprint PDF. Table 2 is rendered as HTML from the paper values (citations omitted).
 - No analytics or third-party trackers are included.

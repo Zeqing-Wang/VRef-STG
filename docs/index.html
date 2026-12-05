@@ -150,7 +150,7 @@
           <h2 class="title is-3">Qualitative Cases</h2>
           <p class="section-note" style="max-width: 46rem; margin: 0 auto 1.5rem;">
             <!-- TODO: drop the official 1080p demo at static/videos/demo.mp4 and add a Demo section when available -->
-            Five supplementary demo cases from the project video. Each clip uses a pixel-disjoint reference image plus a textual event query. Green intervals/boxes denote ground truth where shown; model predictions are overlaid in the videos.
+            Four supplementary demo cases from the project video. Each clip uses a pixel-disjoint reference image plus a textual event query. The timeline under each clip shows when the target occurs in the source video (green: ground truth; orange: image-conditioned prediction). Green boxes in the videos are ground truth; predictions are overlaid on the frames.
           </p>
 
           <div class="case-grid has-text-left">
@@ -162,10 +162,28 @@
               <div class="case-title">Recognizing the man at a snowy campsite</div>
               <div class="case-query">“When does this man cross the snow to the white shelter and stop beside the sled?”</div>
               <p class="case-note">GT 100–119&nbsp;s, prediction 99.8–119.8&nbsp;s. The model finds the walk with strong temporal overlap; its end box includes extra background (52.53% IoU).</p>
-              <div class="video-shell">
-                <video controls playsinline preload="metadata" poster="static/videos/case1-poster.jpg">
-                  <source src="static/videos/case1.mp4" type="video/mp4">
-                </video>
+              <div class="case-media">
+                <figure class="ref-image">
+                  <img src="static/images/case1-ref.jpg" alt="Reference image of the target man, wearing a fur hat in a library.">
+                  <figcaption>Reference image</figcaption>
+                </figure>
+                <div class="video-shell">
+                  <video controls playsinline preload="metadata" poster="static/videos/case1-poster.jpg">
+                    <source src="static/videos/case1.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="event-timeline" aria-label="When the target appears in the source video for Case 1">
+                <div class="tl-row">
+                  <div class="tl-label is-gt">Ground truth</div>
+                  <div class="tl-track"><span class="tl-bar is-gt" style="left: 33.87%; width: 6.75%;"></span></div>
+                  <div class="tl-time is-gt">100 – 119 s</div>
+                </div>
+                <div class="tl-row">
+                  <div class="tl-label is-pred">Image</div>
+                  <div class="tl-track"><span class="tl-bar is-pred" style="left: 33.95%; width: 6.42%;"></span></div>
+                  <div class="tl-time is-pred">99.8 – 119.8 s</div>
+                </div>
               </div>
             </div>
 
@@ -177,10 +195,28 @@
               <div class="case-title">Localizing the animated sandcastle’s takeoff</div>
               <div class="case-query">“When does this object take off on two jets of flame with the yellow and pink characters?”</div>
               <p class="case-note">GT 190–193&nbsp;s, prediction 189.7–192.7&nbsp;s. The model matches a realistic reference to the cartoon sandcastle. The predicted interval starts and ends 0.30&nbsp;s late.</p>
-              <div class="video-shell">
-                <video controls playsinline preload="metadata" poster="static/videos/case2-poster.jpg">
-                  <source src="static/videos/case2.mp4" type="video/mp4">
-                </video>
+              <div class="case-media">
+                <figure class="ref-image">
+                  <img src="static/images/case2-ref.jpg" alt="Reference image of a realistic sandcastle on a beach.">
+                  <figcaption>Reference image</figcaption>
+                </figure>
+                <div class="video-shell">
+                  <video controls playsinline preload="metadata" poster="static/videos/case2-poster.jpg">
+                    <source src="static/videos/case2.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="event-timeline" aria-label="When the target appears in the source video for Case 2">
+                <div class="tl-row">
+                  <div class="tl-label is-gt">Ground truth</div>
+                  <div class="tl-track"><span class="tl-bar is-gt" style="left: 76.01%; width: 1.1%;"></span></div>
+                  <div class="tl-time is-gt">190 – 193 s</div>
+                </div>
+                <div class="tl-row">
+                  <div class="tl-label is-pred">Image</div>
+                  <div class="tl-track"><span class="tl-bar is-pred" style="left: 76.18%; width: 1.1%;"></span></div>
+                  <div class="tl-time is-pred">189.7 – 192.7 s</div>
+                </div>
               </div>
             </div>
 
@@ -192,39 +228,61 @@
               <div class="case-title">Two red jerseys, two different players</div>
               <div class="case-query">“When does the player in the reference image appear?”</div>
               <p class="case-note">With the image, the prediction 129–132&nbsp;s matches GT 129–132&nbsp;s. An appearance caption alone selects a different player (25–29&nbsp;s), underscoring the value of the visual reference.</p>
-              <div class="video-shell">
-                <video controls playsinline preload="metadata" poster="static/videos/case3-poster.jpg">
-                  <source src="static/videos/case3.mp4" type="video/mp4">
-                </video>
+              <div class="case-media">
+                <figure class="ref-image">
+                  <img src="static/images/case3-ref.jpg" alt="Reference image of the target player in a red jersey.">
+                  <figcaption>Reference image</figcaption>
+                </figure>
+                <div class="video-shell">
+                  <video controls playsinline preload="metadata" poster="static/videos/case3-poster.jpg">
+                    <source src="static/videos/case3.mp4" type="video/mp4">
+                  </video>
+                </div>
               </div>
-            </div>
-
-            <div class="case-card is-failure">
-              <div class="case-meta">
-                <span class="tag is-warning is-light">Case 4 · Failure analysis</span>
-              </div>
-              <div class="case-title">A similar shape at the wrong moment</div>
-              <div class="case-query">“When is this white bird ornament placed on the left side of the relief panel?”</div>
-              <p class="case-note">GT 85.7–89.7&nbsp;s, prediction 76–82&nbsp;s. The prediction covers an earlier operation near the green mold; the intervals do not overlap.</p>
-              <div class="video-shell">
-                <video controls playsinline preload="metadata" poster="static/videos/case4-poster.jpg">
-                  <source src="static/videos/case4.mp4" type="video/mp4">
-                </video>
+              <div class="event-timeline" aria-label="When the target appears in the source video for Case 3, compared with a text-only caption">
+                <div class="tl-row">
+                  <div class="tl-label is-gt">Ground truth</div>
+                  <div class="tl-track"><span class="tl-bar is-gt" style="left: 97.38%; width: 2.11%;"></span></div>
+                  <div class="tl-time is-gt">129 – 132 s</div>
+                </div>
+                <div class="tl-row">
+                  <div class="tl-label is-pred">Image</div>
+                  <div class="tl-track"><span class="tl-bar is-pred" style="left: 97.38%; width: 2.11%;"></span></div>
+                  <div class="tl-time is-pred">129 – 132 s</div>
+                </div>
+                <div class="tl-row">
+                  <div class="tl-label is-cap">Caption</div>
+                  <div class="tl-track"><span class="tl-bar is-cap" style="left: 18.67%; width: 2.87%;"></span></div>
+                  <div class="tl-time is-cap">25 – 29 s</div>
+                </div>
               </div>
             </div>
 
             <div class="case-card is-negative">
               <div class="case-meta">
-                <span class="tag is-danger is-light">Case 5 · Negative query</span>
+                <span class="tag is-danger is-light">Case 4 · Negative query</span>
                 <span class="tag is-dark is-light">Correct rejection</span>
               </div>
               <div class="case-title">A similar scene without the target</div>
               <div class="case-query">“When does this person pick up a writing board and hand it to the person beside her?”</div>
               <p class="case-note">Model response: “No matching query target is present in the video.” The tool-table setting is similar, but the person in the reference image never appears.</p>
-              <div class="video-shell">
-                <video controls playsinline preload="metadata" poster="static/videos/case5-poster.jpg">
-                  <source src="static/videos/case5.mp4" type="video/mp4">
-                </video>
+              <div class="case-media">
+                <figure class="ref-image">
+                  <img src="static/images/case5-ref.jpg" alt="Reference image of the queried person, who does not appear in the video.">
+                  <figcaption>Reference image</figcaption>
+                </figure>
+                <div class="video-shell">
+                  <video controls playsinline preload="metadata" poster="static/videos/case5-poster.jpg">
+                    <source src="static/videos/case5.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+              <div class="event-timeline" aria-label="Source video duration for the negative query; the referenced person never appears">
+                <div class="tl-row">
+                  <div class="tl-label is-src">Source time</div>
+                  <div class="tl-track"></div>
+                  <div class="tl-time is-src">0 – 31.1 s</div>
+                </div>
               </div>
             </div>
           </div>
@@ -310,11 +368,130 @@
         </div>
       </div>
 
-      <div class="figure-frame">
-        <img src="static/images/table2-bench.jpg" alt="Table 2. Comparison on VRef-STG-Bench.">
+      <div class="table-wrap">
+        <table class="bench-table">
+          <caption>
+            <b>Table 2.</b> Comparison with proprietary and open-source VLMs on VRef-STG-Bench and its negative subset.
+            Scores are percentages (higher is better). Bold marks the best result within proprietary models, and across open-source models including ours, for Temporal IoU, Spatial IoU, and Neg Acc.
+            Medals mark the top three distinct scores for JGS and VRef Score. “–” denotes unavailable metrics.
+          </caption>
+          <thead>
+            <tr>
+              <th rowspan="2" class="col-model">Model</th>
+              <th rowspan="2">Temporal IoU</th>
+              <th colspan="3">Spatial IoU</th>
+              <th rowspan="2">Neg Acc</th>
+              <th colspan="2">Overall Grounding</th>
+            </tr>
+            <tr>
+              <th>Start</th>
+              <th>End</th>
+              <th>Avg</th>
+              <th>JGS</th>
+              <th>VRef Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><th colspan="8">Proprietary VLMs</th></tr>
+            <tr>
+              <td class="col-model">Gemini-3.8-Flash</td>
+              <td>52.87</td><td>47.00</td><td>50.24</td><td>48.62</td>
+              <td><b>100.00</b></td>
+              <td>28.06&nbsp;🥉</td><td>45.42&nbsp;🥉</td>
+            </tr>
+            <tr>
+              <td class="col-model">Gemini-3.1-Pro-Preview</td>
+              <td>48.02</td><td><b>50.01</b></td><td>51.61</td><td><b>50.81</b></td>
+              <td>98.77</td><td>25.58</td><td>41.29</td>
+            </tr>
+            <tr>
+              <td class="col-model">Qwen3.8-Max</td>
+              <td>54.59</td><td>40.00</td><td>44.01</td><td>42.00</td>
+              <td><b>100.00</b></td><td>23.69</td><td>45.32</td>
+            </tr>
+            <tr>
+              <td class="col-model">Qwen3.8-Flash</td>
+              <td><b>57.03</b></td><td>41.99</td><td>44.24</td><td>43.12</td>
+              <td>99.38</td><td>25.24</td><td>47.50&nbsp;🥈</td>
+            </tr>
+            <tr>
+              <td class="col-model">GPT-5.5</td>
+              <td>41.03</td><td>48.72</td><td>49.88</td><td>49.30</td>
+              <td>97.38</td><td>21.52</td><td>35.18</td>
+            </tr>
+            <tr>
+              <td class="col-model">GPT-5.6-Luna</td>
+              <td>42.46</td><td>49.73</td><td><b>51.83</b></td><td>50.78</td>
+              <td>93.59</td><td>22.84</td><td>36.58</td>
+            </tr>
+            <tr>
+              <td class="col-model">GPT-5.6-Terra</td>
+              <td>40.32</td><td>45.36</td><td>47.04</td><td>46.20</td>
+              <td>99.07</td><td>20.15</td><td>34.27</td>
+            </tr>
+            <tr>
+              <td class="col-model">GPT-5.6-Sol</td>
+              <td>43.05</td><td>49.45</td><td>49.59</td><td>49.52</td>
+              <td>92.79</td><td>23.10</td><td>37.06</td>
+            </tr>
+            <tr class="group-row"><th colspan="8">Open-Source VLMs</th></tr>
+            <tr>
+              <td class="col-model">Qwen3.8-27B</td>
+              <td>53.43</td><td>33.68</td><td>34.26</td><td>33.97</td>
+              <td>92.20</td><td>19.62</td><td>43.29</td>
+            </tr>
+            <tr>
+              <td class="col-model">Qwen3.6-35B-A3B</td>
+              <td>48.96</td><td>16.09</td><td>15.62</td><td>15.85</td>
+              <td>99.69</td><td>8.84</td><td>36.93</td>
+            </tr>
+            <tr>
+              <td class="col-model">Gemma-4-31B-it</td>
+              <td>44.28</td><td>24.32</td><td>27.82</td><td>26.07</td>
+              <td>97.08</td><td>11.44</td><td>34.42</td>
+            </tr>
+            <tr>
+              <td class="col-model">Qwen3.5-9B</td>
+              <td>47.11</td><td>16.74</td><td>15.52</td><td>16.13</td>
+              <td>90.68</td><td>7.95</td><td>35.36</td>
+            </tr>
+            <tr>
+              <td class="col-model">Qwen3.5-4B</td>
+              <td>41.21</td><td>9.96</td><td>9.92</td><td>9.94</td>
+              <td>90.97</td><td>4.78</td><td>30.28</td>
+            </tr>
+            <tr>
+              <td class="col-model">Qwen3-VL-8B-Instruct</td>
+              <td>14.83</td><td>3.88</td><td>3.18</td><td>3.53</td>
+              <td><b>100.00</b></td><td>1.49</td><td>10.82</td>
+            </tr>
+            <tr>
+              <td class="col-model">TimeLens-8B</td>
+              <td>49.28</td><td>–</td><td>–</td><td>–</td>
+              <td>17.50</td><td>–</td><td>–</td>
+            </tr>
+            <tr>
+              <td class="col-model">LLaVA-ST-Qwen2-7B</td>
+              <td>21.45</td><td>35.55</td><td>36.22</td><td>35.89</td>
+              <td>0.00</td><td>8.69</td><td>17.62</td>
+            </tr>
+            <tr class="ours">
+              <td class="col-model"><b>VRef-STG 8B</b></td>
+              <td>51.90</td><td><b>51.04</b></td><td><b>54.39</b></td><td><b>52.72</b></td>
+              <td><b>100.00</b></td>
+              <td><b>29.37</b>&nbsp;🥈</td><td>45.14</td>
+            </tr>
+            <tr class="ours">
+              <td class="col-model"><b>VRef-STG 9B</b></td>
+              <td><b>54.87</b></td><td>48.53</td><td>54.18</td><td>51.35</td>
+              <td>99.69</td>
+              <td><b>30.57</b>&nbsp;🥇</td><td><b>47.58</b>&nbsp;🥇</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <p class="has-text-centered" style="margin-top: 0.75rem; margin-bottom: 1.75rem;">
-        <b>Table 2.</b> Comparison with proprietary and open-source VLMs on VRef-STG-Bench and its negative subset.
+      <p class="has-text-centered table-note" style="margin-top: 0.75rem; margin-bottom: 1.75rem;">
+        TimeLens-8B does not output spatial boxes; LLaVA-ST uses a caption generated from the reference image.
       </p>
 
       <div class="figure-frame">
